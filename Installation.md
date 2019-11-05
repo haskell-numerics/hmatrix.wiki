@@ -68,5 +68,48 @@ At last, you can install `hmatrix` into the `stack` snapshot by running:
 stack install hmatrix
 ```
 
+**NOTE**:
+When you run `mingw32-make` in the step 8 to compile the `lapack`, there may be an error, telling that:
+<detail>
+```
+[  3%] Built target blas
+[  3%] Linking Fortran shared library ..\bin\liblapack.dll
+C:/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.1.0/libgfortran.a(string_intrinsics.o):(.text$_gfortran_concat_string+0x0): multiple definition of `_gfortran_concat_string'
+../lib/libblas.dll.a(d000008.o):(.text+0x0): first defined here
+C:/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.1.0/libgfortran.a(string_intrinsics.o):(.text$_gfortran_string_len_trim+0x0): multiple definition of `_gfortran_string_len_trim'
+../lib/libblas.dll.a(d000038.o):(.text+0x0): first defined here
+C:/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.1.0/libgfortran.a(transfer.o):(.text$_gfortran_transfer_integer_write+0x0): multiple definition of `_gfortran_transfer_integer_write'
+../lib/libblas.dll.a(d000058.o):(.text+0x0): first defined here
+C:/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.1.0/libgfortran.a(transfer.o):(.text$_gfortran_transfer_character_write+0x0): multiple definition of `_gfortran_transfer_character_write'
+../lib/libblas.dll.a(d000053.o):(.text+0x0): first defined here
+C:/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.1.0/libgfortran.a(transfer.o):(.text$_gfortran_st_write+0x0): multiple definition of `_gfortran_st_write'
+../lib/libblas.dll.a(d000032.o):(.text+0x0): first defined here
+C:/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/8.1.0/libgfortran.a(transfer.o):(.text$_gfortran_st_write_done+0x0): multiple definition of `_gfortran_st_write_done'
+../lib/libblas.dll.a(d000033.o):(.text+0x0): first defined here
+collect2.exe: error: ld returned 1 exit status
+mingw32-make[2]: *** [SRC\CMakeFiles\lapack.dir\build.make:27686: bin/liblapack.dll] Error 1
+mingw32-make[1]: *** [CMakeFiles\Makefile2:162: SRC/CMakeFiles/lapack.dir/all] Error 2
+mingw32-make: *** [Makefile:162: all] Error 2
+```
+</detail>
+This problem may be caused by overloading of symbols according to [this blog](https://qiita.com/kimurap/items/756e7d38622cad34773b). All you need to do is to edit the next file created by Cmake in the build folder:
+
+```
+{Your build folder}\SRC\CMakeFiles\lapack.dir\link.txt
+```
+
+And add the following sentence as an option of x86_64-w64-mingw32-gfortran.exe
+
+```
+-Wl,--allow-multiple-definition
+```
+
+The corresponding line of **link.txt** is edited as follows:
+
+```
+C:\mingw-w64\x86_64-8.1.0-posix-seh-rt_v6-rev0\mingw64\bin\gfortran.exe  -O2 -DNDEBUG -O2  -shared -o ..\bin\liblapack.dll -Wl,--allow-multiple-definition -Wl,--out-implib,..\lib\liblapack.dll.a -Wl,--major-image-version,3,--minor-image-version,8 -Wl,--whole-archive CMakeFiles\lapack.dir/objects.a -Wl,--no-whole-archive @CMakeFiles\lapack.dir\linklibs.rsp
+```
+
+Now if you run `mingw32-make`, `lapack.dll` should be created. Good luck!
 
 
