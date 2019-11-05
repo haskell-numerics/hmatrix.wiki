@@ -37,4 +37,36 @@ Or you can use `cabal` to install it.
 After that, if the installation succeeds, it will work in *GHCi* without any errors.
 
 ## Install with normal **Blas** and **Lapack**
-On windows, when you install `hmatrix` with `stack install hmatrix --flag hmatrix:openblas` with the `openblas` as a backend, `hmatrix` is always installed as a global-project, not into a specific `stack` snapshot. In order to install `hmatrix` into a `stack` snapshot, you need first to install `blas` and `lapack` packages. So the first step is to install `blas` and `lapack`. Although there are some rebuilt libraries and `.dll` [here](http://icl.cs.utk.edu/lapack-for-windows/lapack/#libraries) for `blas` and `lapack`, I have never installed `hmatrix` successfully with those prebuilt libraries. So I decided to compile those two libraries from sources manually. The compiling steps are as follows:
+On windows, when you install `hmatrix` with `stack install hmatrix --flag hmatrix:openblas` with the `openblas` as a backend, `hmatrix` is always installed as a global-project, not into a specific `stack` snapshot. In order to install `hmatrix` into a `stack` snapshot, you need first to install `blas` and `lapack` packages. So the first step is to install `blas` and `lapack`. Although there are some rebuilt libraries and `.dll` [here](http://icl.cs.utk.edu/lapack-for-windows/lapack/#libraries) for `blas` and `lapack`, I have never installed `hmatrix` successfully with those prebuilt libraries. So I decided to compile those two libraries from sources manually. The following compiling steps are from [Lapack for Windows](http://icl.cs.utk.edu/lapack-for-windows/lapack/#libraries):
+1. Download the [lapack.tgz](http://netlib.org/lapack/lapack.tgz) from the netlib website and unzip.
+2. Download [CMAKE](http://www.cmake.org/) and install it on your machine. Make sure you are using *CMAKE 2.8.13 or above*.
+3. Download [MinGW 32 bits](http://www.mingw.org/)  or [MinGW-w64](http://mingw-w64.sourceforge.net/) and install it on your machine. Please note: you should install *MinGW* and *msys* from http://mingw-w64.sourceforge.net/ as suggested in the [Install with OpenBLAS](#2.1).
+4. Put the GNU runtime directory (that is your *mingw-w64* ) in your PATH, for me I added C:\mingw-w64\x86_64-8.1.0-posix-seh-rt_v6-rev0\mingw64\bin (MinGW 64 bits) in my PATH (right click on your computer icon, go to properties, advanced system settings, Environment Variables, look for the PATH variable and put 'C:\mingw-w64\x86_64-8.1.0-posix-seh-rt_v6-rev0\mingw64\bin;' in front of its current value).
+5. Open CMAKE
+   * Point to your lapack-3.8.0 folder as the source code folder in the ***Where is the source code***
+   * Point to a new folder where you want the build to be (not the same is better)  in the ***Where to build the binaries***
+   * Click configure, check the install path if you want to have the libraries and includes in a particular location
+   * Choose MinGW Makefiles.
+   * Click "Specify native compilers" and indicate the path to the Mingw compilers. 
+       - For Win32, on my machine, the Fortran Compiler is "C:/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin/gfortran.exe", the C compiler is "C:/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin/gcc.exe", and C++ compiler is "C:/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin/g++.exe".
+       - For x64, on my machine, the Fortran compiler is "C:/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin/x86_64-w64-mingw32-gfortran.exe", the C compiler is "C:/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin/x86_64-w64-mingw32-gcc.exe", and the C++ copiler is "C:/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin/x86_64-w64-mingw32-g++.exe"
+    * Set the 'BUILD_SHARED_LIBS' option to ON
+    * Set the 'CMAKE_GNUtoMS' option to ON.
+    * **If you want to build the LAPACKE library**, set the 'LAPACKE' option to ON.
+    * Click again configure until everything becomes white
+    * Click generate, that will create the mingw build
+    * Close CMAKE
+6. Open a cmd prompt or powershell
+7. Go to your build folder using the cd command, that is, the folder you have set in ***Where to build the binaries***
+8. Type `mingw32-make` and wait for the compilation to finish
+9. Type `mingw32-make test` if you want to run LAPACK testings to make sure everything is ok. (However, I met the *No tests were found!!!*, and I don't know how to figure it)
+10. Your libs are in the **lib** folder, the dlls are in the **bin** folder, and the header files are in the **include** folder. The resulting build will provide both GNU-format and MS-format import libraries for the DLLs. 
+11. Copy the files in the **lib**, **include**, and **bin** folders into the corresponding folders in the `stack`'s msys2/mingw64 directories.
+
+At last, you can install `hmatrix` into the `stack` snapshot by running:
+```
+stack install hmatrix
+```
+
+
+
