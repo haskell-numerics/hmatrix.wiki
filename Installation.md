@@ -35,3 +35,6 @@ stack install hmatrix --flag hmatrix:openblas
 Or you can use `cabal` to install it.
 
 After that, if the installation succeeds, it will work in *GHCi* without any errors.
+
+## Install with normal **Blas** and **Lapack**
+On windows, when you install `hmatrix` with `stack install hmatrix --flag hmatrix:openblas` with the `openblas` as a backend, `hmatrix` is always installed as a global-project, not into a specific `stack` snapshot. In order to install `hmatrix` into a `stack` snapshot, you need first to install `blas` and `lapack` packages. So the first step is to install `blas` and `lapack`. Although there are some rebuilt libraries and `.dll` [here](http://icl.cs.utk.edu/lapack-for-windows/lapack/#libraries) for `blas` and `lapack`, I have never installed `hmatrix` successfully with those rebuilt libraries. So I decided to compile those two libraries from sources manually. The compiling steps are as follows:
