@@ -70,7 +70,7 @@ stack install hmatrix
 
 **NOTE**:
 When you run `mingw32-make` in the step 8 to compile the `lapack`, there may be an error, telling that:
-<detail>
+<details>
 ```
 [  3%] Built target blas
 [  3%] Linking Fortran shared library ..\bin\liblapack.dll
@@ -91,7 +91,7 @@ mingw32-make[2]: *** [SRC\CMakeFiles\lapack.dir\build.make:27686: bin/liblapack.
 mingw32-make[1]: *** [CMakeFiles\Makefile2:162: SRC/CMakeFiles/lapack.dir/all] Error 2
 mingw32-make: *** [Makefile:162: all] Error 2
 ```
-</detail>
+</details>
 
 This problem may be caused by overloading of symbols according to [this blog](https://qiita.com/kimurap/items/756e7d38622cad34773b/). All you need to do is to edit the next file created by Cmake in the build folder:
 
