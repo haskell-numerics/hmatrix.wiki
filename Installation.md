@@ -92,7 +92,8 @@ mingw32-make[1]: *** [CMakeFiles\Makefile2:162: SRC/CMakeFiles/lapack.dir/all] E
 mingw32-make: *** [Makefile:162: all] Error 2
 ```
 </detail>
-This problem may be caused by overloading of symbols according to [this blog](https://qiita.com/kimurap/items/756e7d38622cad34773b). All you need to do is to edit the next file created by Cmake in the build folder:
+
+This problem may be caused by overloading of symbols according to [this blog](https://qiita.com/kimurap/items/756e7d38622cad34773b/). All you need to do is to edit the next file created by Cmake in the build folder:
 
 ```
 {Your build folder}\SRC\CMakeFiles\lapack.dir\link.txt
