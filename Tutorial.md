@@ -1,0 +1,1 @@
+This tutorial is based on [Introduction to hmatrix](https://github.com/haskell-numerics/hmatrix/wiki/Installation#install-with-openblas), which is a little old. 
