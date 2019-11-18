@@ -1,5 +1,12 @@
 The installation steps here work for the newest *GHC*, and I hope others can improve this installation tutorial, esp. for windows os.
 # Linux
+## Debian/Ubuntu
+```
+sudo apt-get install libgsl0-dev liblapack-dev libatlas-base-devv
+stack install hmatrix-tests (OR cabal install hmatrix-tests)
+```
+In the shell, the above commands whill install `hmatrix` and `hmatrix-gsl`.
+
 ## Fedora
 ```
 sudo dnf install blas-devel
